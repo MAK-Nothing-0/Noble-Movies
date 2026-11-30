@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0811">
+  <title>NOBLE MOVIES | فیلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NOBLE MOVIES - سەرەتا"><span class="brand-mark">▶</span><span>NOBLE MOVIES</span></a>
+      <nav aria-label="سەرەکی">
+        <a class="active" href="#home">سەرەتا</a>
+        <a href="#catalog" data-kind="فیلم">فیلمەکان</a>
+        <a href="#actors">ئەکتەران</a>
+        <a href="#saved-movies" id="saved-nav">دڵخواز &amp; دواتر ببینم</a>
+      </nav>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="گەڕان بۆ فیلم یان ئەکتەر..." aria-label="گەڕان"></label>
+      <button class="account-button" id="account-button" type="button">خۆتۆمارکردن</button>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow">هەڵبژاردەی ئەم هەفتەیە</div>
+        <h1 id="hero-title">Prisoners</h1>
+        <p id="hero-description">دوو کچ ون دەبن و باوکەکەیان لەگەڵ کارآگەی کەسییەکە توشی بیرکردنەوەی سەخت دەبێتەوە بۆ دۆزینەوەی وڵامی چیرۆکی ناڕەوا و مەترسیدار.</p>
+        <div class="hero-meta"><span id="hero-rating">⭐ 8.1</span><span id="hero-year">2013</span><span id="hero-genre">تاوان · تریلەر</span></div>
+        <button class="button" id="hero-play">▶　 تریلەر ببینە</button>
+        <a class="button secondary" href="#catalog" style="display:inline-block;text-decoration:none">گەڕان لە کتێبخانە</a>
+      </div>
+    </section>
+
+    <main id="catalog">
+      <div class="section-heading">
+        <div><h2>فیلمی پێشنیارکراو</h2><p>بە ژانەر بگەڕێ، یان ناوی فیلم و ئەکتەر بنووسە</p></div>
+        <span class="eyebrow">NOBLE MOVIES</span>
+      </div>
+      <div class="filters" aria-label="فلتەری ژانەر">
+        <button class="chip selected" data-genre="هەموو">هەموو</button>
+        <button class="chip" data-genre="زانستی-خەیاڵی">زانستی-خەیاڵی</button>
+        <button class="chip" data-genre="دراما">دراما</button>
+        <button class="chip" data-genre="ئەکشن">ئەکشن</button>
+        <button class="chip" data-genre="تاوان">تاوان</button>
+        <button class="chip" data-genre="کۆمیدی">کۆمیدی</button>
+        <button class="chip" data-genre="فانتازیا">فانتازیا</button>
+      </div>
+      <section class="grid" id="grid" aria-label="لیستی فیلمەکان"></section>
+      <div class="empty" id="empty">هیچ ئەنجامێک نەدۆزرایەوە.</div>
+    </main>
+    <section class="actors-section" id="actors">
+      <div class="section-heading">
+        <div><h2>ئەکتەرەکان</h2><p>ناساندن و زانیارییە دەربارەی ئەکتەرە ناودارەکان</p></div>
+      </div>
+      <section class="actor-grid" id="actor-grid" aria-label="لیستی ئەکتەران"></section>
+    </section>
+    <section class="saved-section" id="saved-movies">
+      <div class="section-heading">
+        <div><h2>دڵخواز &amp; دواتر ببینم</h2><p>ئەو فیلمانەی لە ئەژمێری خۆت خەزن کردوون</p></div>
+      </div>
+      <div class="saved-grid" id="saved-grid">
+        <section>
+          <h3>دڵخوازەکان</h3>
+          <div id="favorite-section" class="mini-grid"></div>
+        </section>
+        <section>
+          <h3>دواتر ببینم</h3>
+          <div id="watchlater-section" class="mini-grid"></div>
+        </section>
+      </div>
+    </section>
+    <footer>ئەم ماڵپەڕە نموونەیەکی نمایشییە. تریلەرەکان لە ڕێگەی YouTube نمایش دەکرێن؛ بۆ پەخشکردنی فیلمی تەواو، سەرچاوەی ڤیدیۆی مۆڵەتپێدراو پێویستە.</footer>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="dialog">
+      <button class="close" id="close" aria-label="داخستن">×</button>
+      <div class="detail-layout">
+        <img class="detail-poster" id="modal-poster" alt="">
+        <div class="details">
+          <span class="detail-kind" id="modal-kind"></span>
+          <h2 id="modal-title"></h2>
+          <div class="detail-meta">
+            <span id="modal-year"></span>
+            <span id="modal-rating"></span>
+            <span id="modal-genre"></span>
+            <span id="modal-total-views">👁 ٠ بینراو</span>
+            <span id="modal-live-viewers">● ٠ کەس سەیر دەکەن</span>
+          </div>
+
+          <p id="modal-description"></p>
+          <p id="modal-cast" class="cast"></p>
+          <div class="play-actions">
+            <button class="button" id="watch-trailer">▶　تریلەری فەرمی ببینە</button>
+            <button class="button secondary" id="watch-full">▶　فیلمی تەواو ببینە</button>
+            <button class="button" id="favorite-button" type="button">♡　دڵخواز</button>
+            <button class="button secondary" id="watchlater-button" type="button">＋　دواتر ببینم</button>
+            <button class="button add-link" id="add-movie-link">＋ لینکی فیلم زیاد بکە</button>
+          </div>
+          <div class="link-panel" id="link-panel">
+            <label for="movie-link-type">جۆری لینکی فیلم</label>
+            <select id="movie-link-type">
+              <option value="auto">خۆکار</option>
+              <option value="mp4">MP4 یان پەڕگەی ڤیدیۆ</option>
+              <option value="hls">HLS / M3U8</option>
+              <option value="embed">Iframe / Embed</option>
+              <option value="youtube">YouTube لینک</option>
+              <option value="drive">Google Drive</option>
+              <option value="direct">لینکی ڕاستەوخۆ</option>
+            </select>
+            <label for="movie-link-input">لینکی MP4/HLS/Embed ی مۆڵەتپێدراو</label>
+            <input id="movie-link-input" type="text" placeholder="https://example.com/movie.mp4" dir="ltr">
+            <div class="link-actions">
+              <button class="button" id="save-movie-link" type="button">پاشەکەوت</button>
+              <button class="button secondary" id="cancel-movie-link" type="button">هەڵوەشاندنەوە</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <iframe class="video-frame" id="video" title="پەخشکەری تریلەر" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <video class="movie-player" id="movie-player" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  <div class="modal" id="actor-modal" role="dialog" aria-modal="true" aria-labelledby="actor-modal-name">
+    <div class="dialog actor-dialog">
+      <button class="close" id="actor-close" aria-label="داخستن">×</button>
+      <div class="actor-detail">
+        <img id="actor-modal-image" class="actor-modal-image" alt="">
+        <div>
+          <span class="detail-kind">ئەکتەر</span>
+          <h2 id="actor-modal-name"></h2>
+          <p id="actor-modal-bio"></p>
+          <p id="actor-modal-movies" class="cast"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="dialog auth-dialog">
+      <button class="close" id="auth-close" aria-label="داخستن">×</button>
+      <div class="auth-panel">
+        <span class="detail-kind">NOBLE MOVIES</span>
+        <h2 id="auth-title">خۆتۆمارکردن</h2>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="signup-tab" type="button">خۆتۆمارکردن</button>
+          <button class="auth-tab" id="login-tab" type="button">چونەژوورەوە</button>
+        </div>
+        <form id="auth-form">
+          <div id="signup-name-wrap">
+            <label for="auth-name">ناوی تەواو</label>
+            <input id="auth-name" type="text" minlength="2" maxlength="50" autocomplete="name">
+          </div>
+          <label for="auth-email">ئیمەیل</label>
+          <input id="auth-email" type="email" maxlength="120" autocomplete="email" placeholder="name@gmail.com" required>
+          <button class="forgot-link" id="send-signup-code" type="button">کۆدی پشتڕاستکردن بۆ Gmail بنێرە</button>
+          <div id="signup-code-wrap">
+            <label for="auth-verify-code">کۆدی پشتڕاستکردن</label>
+            <input id="auth-verify-code" type="text" inputmode="numeric" maxlength="6" placeholder="٦ ژمارە">
+          </div>
+          <label for="auth-password">وشەی نهێنی</label>
+          <input id="auth-password" type="password" minlength="6" maxlength="128" autocomplete="current-password" required>
+          <button class="forgot-link" id="forgot-password-button" type="button">وشەی نهێنیم لەبیرچووە؟</button>
+          <p class="auth-error" id="auth-error"></p>
+          <button class="button auth-submit" id="auth-submit" type="submit">دروستکردنی هەژمار</button>
+        </form>
+        <form id="reset-form" class="reset-form">
+          <label for="reset-email">Gmail</label>
+          <input id="reset-email" type="email" placeholder="name@gmail.com" maxlength="120" required>
+          <button class="button" id="send-reset-button" type="button">کۆدی گۆڕانەوە بنێرە</button>
+          <label for="reset-code">کۆدی گۆڕانەوە</label>
+          <input id="reset-code" type="text" inputmode="numeric" maxlength="6" placeholder="٦ ژمارە">
+          <label for="reset-password">وشەی نهێنی نوێ</label>
+          <input id="reset-password" type="password" minlength="6" maxlength="128">
+          <p class="auth-error" id="reset-error"></p>
+          <button class="button auth-submit" id="reset-submit" type="button">گۆڕینی وشەی نهێنی</button>
+        </form>
+        <div class="profile-panel" id="profile-panel">
+          <strong id="profile-name"></strong>
+          <p id="profile-email"></p>
+          <div class="saved-lists">
+            <section><h3>دڵخوازەکان</h3><div id="favorite-list" class="saved-list"></div></section>
+            <section><h3>دواتر ببینم</h3><div id="watchlater-list" class="saved-list"></div></section>
+          </div>
+          <button class="button secondary" id="logout-button" type="button">چونەدەرەوە</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
