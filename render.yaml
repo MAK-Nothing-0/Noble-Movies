@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: noble-movies-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
